@@ -13,6 +13,7 @@ concurrency:
 
 jobs:
   test-e2e:
+    if: ${{ !contains(fromJSON('["dependabot[bot]", "renovate[bot]", "snyk-bot", "allcontributors[bot]"]'), github.actor) }}
     strategy:
       fail-fast: false
       matrix:

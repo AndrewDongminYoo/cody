@@ -13,6 +13,7 @@ concurrency:
 
 jobs:
   test:
+    if: ${{ !contains(fromJSON('["dependabot[bot]", "renovate[bot]", "snyk-bot", "allcontributors[bot]"]'), github.actor) }}
     name: Build and run tests
     runs-on: ubuntu-latest
     steps:
